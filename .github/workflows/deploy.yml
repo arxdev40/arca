@@ -21,7 +21,7 @@ jobs:
         steps:
             - name: Checkout SHA-256 repository
               run: |
-                  git clone --depth 1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
+                  git -c core.autocrlf=false -c core.eol=crlf clone --depth 1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" .
             - uses: pnpm/action-setup@v4
               with:
                   version: 12
