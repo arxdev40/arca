@@ -97,7 +97,7 @@
 						Timpa Semua Data
 					</Button>
 					<Button variant="primary" onclick={() => treasury.confirmImport('merge')}>
-						Gabung Berdasar NIM
+						Gabung Berdasarkan NIM
 					</Button>
 				</div>
 			{:else}

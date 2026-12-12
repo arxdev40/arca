@@ -41,6 +41,11 @@ export function getTodayIsoDate(): string {
 	return dayjs().format("YYYY-MM-DD");
 }
 
+export function getExportTimestamp(date?: Date | string): string {
+	const parsed = date ? dayjs(date) : dayjs();
+	return parsed.isValid() ? parsed.format("YYYYMMDDHHmmss") : dayjs().format("YYYYMMDDHHmmss");
+}
+
 export function escapeCsvCell(value: string | number): string {
 	const raw = String(value);
 	const safeFormula = /^[=+\-@]/.test(raw) ? `'${raw}` : raw;
@@ -48,4 +53,13 @@ export function escapeCsvCell(value: string | number): string {
 		return `"${safeFormula.replace(/"/g, '""')}"`;
 	}
 	return safeFormula;
+}
+
+export function escapeCsvTextCell(value: string): string {
+	const raw = String(value);
+	const prefixed = raw.startsWith("'") ? raw : `'${raw}`;
+	if (/[;"\r\n]/.test(prefixed)) {
+		return `"${prefixed.replace(/"/g, '""')}"`;
+	}
+	return prefixed;
 }

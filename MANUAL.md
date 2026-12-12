@@ -27,7 +27,7 @@
 
 ## 5. Ekspor, Impor & Hapus Storage
 
-- **Ekspor JSON:** Mengunduh cadangan data penuh dalam format JSON minified (`arca-kas-minified.json`).
-- **Laporan CSV:** Mengunduh rekap kas dengan pemisah semicolon `;` (`arca-laporan-kas.csv`) yang siap dibuka di Excel.
-- **Impor JSON:** Pilih file `.json` cadangan. Sistem memvalidasi isi terlebih dahulu, lalu menawarkan mode **Gabung Berdasar NIM** atau **Timpa Semua Data**.
+- **Ekspor JSON:** Mengunduh cadangan data penuh dalam format JSON terkompresi (`arca-kas-<timestamp>.json`).
+- **Laporan CSV:** Mengunduh rekap kas dengan pemisah semicolon `;` (`arca-laporan-kas-<timestamp>.csv`) yang siap dibuka di Excel.
+- **Impor JSON:** Pilih file `.json` cadangan. Sistem memvalidasi isi terlebih dahulu, lalu menawarkan mode **Gabung Berdasarkan NIM** atau **Timpa Semua Data**.
 - **Hapus Semua Data:** Klik **Hapus Semua** di header (atau **Hapus Semua Data** di menu mobile), lalu konfirmasi untuk mengosongkan seluruh data di penyimpanan lokal.

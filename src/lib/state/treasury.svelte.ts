@@ -1,5 +1,5 @@
 import { getContext, setContext } from "svelte";
-import { formatRupiah } from "../core/format";
+import { formatRupiah, getExportTimestamp } from "../core/format";
 import { buildStudentSummaries, queryStudentSummaries, queryTransactionLogs } from "../core/query";
 import type {
 	ArcaExportPayload,
@@ -410,12 +410,14 @@ export class TreasuryController {
 
 	exportJsonMinified(): void {
 		const content = this.getMinifiedJsonString();
-		this.downloadFile("arca-kas-minified.json", content, "application/json;charset=utf-8");
+		const filename = `arca-kas-${getExportTimestamp()}.json`;
+		this.downloadFile(filename, content, "application/json;charset=utf-8");
 	}
 
 	exportCsvSemicolon(): void {
 		const content = this.getSemicolonCsvString();
-		this.downloadFile("arca-laporan-kas.csv", content, "text/csv;charset=utf-8");
+		const filename = `arca-laporan-kas-${getExportTimestamp()}.csv`;
+		this.downloadFile(filename, content, "text/csv;charset=utf-8");
 	}
 
 	inspectImportJsonText(rawText: string): void {

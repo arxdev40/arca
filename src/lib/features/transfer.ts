@@ -1,5 +1,5 @@
 import { ulid } from "ulid";
-import { escapeCsvCell } from "../core/format";
+import { escapeCsvCell, escapeCsvTextCell } from "../core/format";
 import { bubbleSort } from "../core/sorting";
 import type {
 	ArcaExportPayload,
@@ -64,9 +64,9 @@ export function buildSemicolonCsvReport(
 		if (studentEntries.length === 0) {
 			rows.push(
 				[
-					escapeCsvCell(student.nim),
+					escapeCsvTextCell(student.nim),
 					escapeCsvCell(student.name),
-					escapeCsvCell(student.contact),
+					escapeCsvTextCell(student.contact),
 					escapeCsvCell("-"),
 					escapeCsvCell(0),
 					escapeCsvCell("-"),
@@ -79,9 +79,9 @@ export function buildSemicolonCsvReport(
 			grandTotal += entry.amount;
 			rows.push(
 				[
-					escapeCsvCell(student.nim),
+					escapeCsvTextCell(student.nim),
 					escapeCsvCell(student.name),
-					escapeCsvCell(student.contact),
+					escapeCsvTextCell(student.contact),
 					escapeCsvCell(entry.title),
 					escapeCsvCell(entry.amount),
 					escapeCsvCell(entry.date),

@@ -1,4 +1,4 @@
-import { escapeCsvCell } from "../../src/lib/core/format";
+import { escapeCsvCell, escapeCsvTextCell, getExportTimestamp } from "../../src/lib/core/format";
 import { describe, expect, it } from "vitest";
 import {
 	computeBalanceSummary,
@@ -128,11 +128,13 @@ describe("export and import features", () => {
 		expect(csv.startsWith("\uFEFF")).toBe(true);
 		expect(csv).toContain("NIM;Nama Mahasiswa;Kontak;Nama Kas;Nominal (Rp);Tanggal");
 		expect(csv).toContain(
-			"240101010010;Fajar Nugroho;081234567891;Iuran Awal;50000;2026-12-11",
+			"'240101010010;Fajar Nugroho;'081234567891;Iuran Awal;50000;2026-12-11",
 		);
 		expect(csv).toContain("TOTAL;;;;50000;");
 		expect(escapeCsvCell("Fajar; Nugroho")).toBe('"Fajar; Nugroho"');
 		expect(escapeCsvCell("=SUM(A1)")).toBe("'=SUM(A1)");
+		expect(escapeCsvTextCell("+6281234567891")).toBe("'+6281234567891");
+		expect(getExportTimestamp("2026-12-12T10:10:10")).toBe("20261212101010");
 
 		const parsed = parseAndValidateImportJson(json);
 		expect(parsed.valid).toBe(true);
