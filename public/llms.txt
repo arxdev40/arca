@@ -1,0 +1,24 @@
+# Arca
+
+> Offline-first class treasury ledger web application built with Svelte 5, TailwindCSS v4, TypeScript, and IndexedDB (`idb`).
+
+## Core Capabilities
+
+- Student CRUD (`12-digit numeric NIM`, `name`, Indonesian phone or email `contact`) with cascade deletion and confirmation modal
+- Per-student collapsible cash deposit records (`title`, positive IDR `amount`, `YYYY-MM-DD` date)
+- Live regex validation, explicit Bubble Sort, search, and multi-criteria filtering for both students and cash entries
+- Income-only balance summary (`totalBalance`, `paidStudents`, `totalEntries`, `averagePerStudent`) and chronological transaction history
+- Global numeric privacy mask (`Rp ••••••`), minified JSON export, semicolon-delimited (`;`) CSV report with UTF-8 BOM, schema-validated JSON import (`replace` or `merge`), and full storage wipe
+
+## Tech Stack
+
+- UI: Svelte 5, TailwindCSS v4, Lucide Icons, Simple Icons, AOS, GSAP
+- Storage & Utilities: `idb` (IndexedDB), `dayjs`, `ulid`, `svelte-meta-tags`, `vite-plugin-pwa`
+- Quality & Testing: `svelte-check`, `tsc`, `oxlint`, `oxfmt`, `vitest`, `@testing-library/svelte`, `axe-core`
+
+## Documentation
+
+- [README.md](README.md): Project overview, module layout, and verification commands
+- [MANUAL.md](MANUAL.md): Concise Indonesian user manual
+- [GLOSSARY.md](GLOSSARY.md): Domain terminology
+- [CONSTRAINTS.md](CONSTRAINTS.md): Engineering floor and quality gates
